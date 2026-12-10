@@ -1,0 +1,32 @@
+name: Test Self-Hosted Runner
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  test-runner:
+    name: Probar Runner
+    runs-on: self-hosted
+
+    steps:
+      - name: Mostrar mensaje
+        shell: powershell
+        run: |
+          Write-Host "Hola desde GitHub Actions"
+          Write-Host "El Runner funciona correctamente"
+
+      - name: Mostrar informacion del servidor
+        shell: powershell
+        run: |
+          Write-Host "Nombre del equipo:"
+          hostname
+
+          Write-Host "Usuario que ejecuta el Runner:"
+          whoami
+
+          Write-Host "Version de PowerShell:"
+          $PSVersionTable.PSVersion
