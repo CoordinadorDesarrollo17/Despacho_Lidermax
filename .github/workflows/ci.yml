@@ -37,7 +37,7 @@ jobs:
         run: |
           Write-Host "Compilacion finalizada correctamente"
 
-                - name: Generar archivos de publicacion
+      - name: Generar archivos de publicacion
         run: dotnet publish Sln_Lidermax/Sln_Lidermax.csproj --configuration Release --no-build --output ./publish
 
       - name: Guardar archivos publicados
