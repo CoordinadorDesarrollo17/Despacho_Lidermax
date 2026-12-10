@@ -40,9 +40,56 @@ jobs:
       - name: Generar archivos de publicacion
         run: dotnet publish Sln_Lidermax/Sln_Lidermax.csproj --configuration Release --no-build --output ./publish
 
-      - name: Guardar archivos publicados
+      - name: Guardar archivos publicados en artefacto
         uses: actions/upload-artifact@v4
         with:
           name: despacho-lidermax-publish
           path: ./publish/
           retention-days: 1
+
+  deploy:
+    name: Desplegar en IIS
+    needs: build
+    runs-on: self-hosted
+
+    steps:
+      - name: Descargar artefacto
+        uses: actions/download-artifact@v4
+        with:
+          name: despacho-lidermax-publish
+          path: ./publish
+
+      - name: Verificar despliegue IIS
+        shell: powershell
+        run: |
+          $source = Join-Path $PWD "publish"
+          $destination = "C:\inetpub\wwwroot\Lidermax"
+
+          Write-Host "Usuario del Runner:"
+          whoami
+
+          Write-Host "Verificando archivos publicados..."
+
+          if (-not (Test-Path (Join-Path $source "web.config"))) {
+            throw "No se encontro web.config"
+          }
+
+          Write-Host "Verificando carpeta IIS..."
+
+          if (-not (Test-Path $destination)) {
+            throw "No existe la carpeta de IIS"
+          }
+
+          Write-Host "Verificando permisos de escritura..."
+
+          $testFile = Join-Path $destination "github-actions-test.tmp"
+
+          try {
+            Set-Content -Path $testFile -Value "Prueba de permisos"
+            Write-Host "Permisos de escritura correctos"
+          }
+          finally {
+            Remove-Item $testFile -Force -ErrorAction SilentlyContinue
+          }
+
+          Write-Host "Validacion completada correctamente"
