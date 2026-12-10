@@ -20,10 +20,11 @@ jobs:
       - name: Obtener codigo del repositorio
         uses: actions/checkout@v4
 
-      - name: Configurar .NET 9
-        uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: '9.0.x'
+      - name: Verificar SDK de .NET
+        shell: powershell
+        run: |
+          dotnet --info
+          dotnet --list-sdks
 
       - name: Restaurar paquetes NuGet
         run: dotnet restore Sln_Lidermax.sln
