@@ -1,0 +1,37 @@
+name: CI - Compilar .NET 9
+
+on:
+  push:
+    branches:
+      - master
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Compilar proyecto .NET 9
+
+    runs-on: self-hosted
+
+    steps:
+      - name: Obtener codigo del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar .NET 9
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Restaurar paquetes NuGet
+        run: dotnet restore Sln_Lidermax.sln
+
+      - name: Compilar solucion
+        run: dotnet build Sln_Lidermax.sln --configuration Release --no-restore
+
+      - name: Confirmar compilacion
+        shell: powershell
+        run: |
+          Write-Host "Compilacion finalizada correctamente"
