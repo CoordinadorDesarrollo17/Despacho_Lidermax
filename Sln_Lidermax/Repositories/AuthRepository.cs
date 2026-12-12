@@ -42,5 +42,23 @@ namespace Sln_Lidermax.Repositories
         }
 
 
+        public async Task ActulizarFechaIngreso(string usuario)
+        {
+            using var xCon = new SqlConnection(dapperContext.connectionString);
+
+            var sql = @"
+                    UPDATE OUSR
+                    SET FechaUltimoIngreso = GETDATE()
+                    WHERE (TRIM(Prefijo) + TRIM(Id)) = @Usuario ";
+
+            var parametros = new
+            {
+                Usuario = usuario
+            };
+
+            await xCon.ExecuteAsync(sql, parametros);
+        }
+
+
     }
 }

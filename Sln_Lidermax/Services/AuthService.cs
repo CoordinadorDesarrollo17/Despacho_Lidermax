@@ -19,5 +19,10 @@ namespace Sln_Lidermax.Services
         {
             return await authRepository.BuscarUsuario(usuario);
         }
+
+        public async Task ActulizarFechaIngreso(string usuario)
+        {
+            await authRepository.ActulizarFechaIngreso(usuario);
+        }
     }
 }

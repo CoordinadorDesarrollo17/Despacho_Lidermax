@@ -54,6 +54,9 @@ namespace Sln_Lidermax.Controllers
                 ModelState.AddModelError("", "Nombre de usuario o password incorrecto.");
                 return View(modelo);
             }
+
+            await authService.ActulizarFechaIngreso(modelo.Username);
+
             var user = await userManager.FindByNameAsync(modelo.Username);
             var claims = new List<Claim>
             {

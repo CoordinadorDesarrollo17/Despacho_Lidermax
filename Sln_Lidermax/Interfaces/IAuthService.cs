@@ -4,6 +4,7 @@ namespace Sln_Lidermax.Interfaces
 {
     public interface IAuthService
     {
+        Task ActulizarFechaIngreso(string usuario);
         Task<UsuarioModel> BuscarUsuario(string usuario);
     }
 }
